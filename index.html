@@ -4,1250 +4,674 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#211927">
-<title>A Thousand Little Reasons | For Affrodia ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#190f20">
+<title>Our Christmas World ♡</title>
 
 <style>
-:root{
- --night:#211927;
- --night2:#302338;
- --rose:#d89aaa;
- --pink:#f1c8d3;
- --blush:#f9e8e8;
- --cream:#fff8ef;
- --gold:#e5c79b;
- --muted:#cbb8c2;
- --line:#e5c79b55;
+:root {
+  --night:#190f20;
+  --wine:#351b32;
+  --rose:#b76e79;
+  --gold:#e9c98d;
+  --cream:#fff4e8;
+  --muted:#d9c3c8;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:25px}
-body{
- margin:0;
- background:var(--night);
- color:var(--cream);
- font-family:'Cormorant Garamond',Georgia,serif;
- overflow-x:hidden;
+
+* {
+  box-sizing:border-box;
+  animation:none;
 }
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-img{max-width:100%}
-::selection{background:var(--rose);color:#211927}
-.script{font-family:'Great Vibes',cursive;color:var(--pink)}
-.kicker{
- font-family:Montserrat,sans-serif;
- font-size:9px;
- letter-spacing:4px;
- text-transform:uppercase;
- color:var(--gold);
+
+html {
+  scroll-behavior:smooth;
 }
-.gold{color:var(--gold)}
-.pink{color:var(--pink)}
-.muted{color:var(--muted)}
-.center{text-align:center}
-.divider{
- color:var(--gold);
- letter-spacing:12px;
- margin:24px 0;
+
+body {
+  margin:0;
+  background:var(--night);
+  color:var(--cream);
+  font-family:Georgia,serif;
+  overflow-x:hidden;
 }
-.section{
- position:relative;
- padding:85px 22px;
- text-align:center;
+
+button,input,textarea {
+  font:inherit;
 }
-.section-inner{max-width:850px;margin:auto}
-.section h2{
- font-size:clamp(37px,8vw,62px);
- font-weight:300;
- line-height:1.05;
- margin:17px 0;
+
+button {
+  cursor:pointer;
 }
-.section h2 em{color:var(--pink);font-style:italic}
-.section-intro{
- max-width:600px;
- margin:15px auto 30px;
- color:var(--muted);
- font-size:21px;
- line-height:1.8;
+
+#snow {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:20;
 }
-.soft-section{background:#ffffff07}
-.pink-section{
- background:linear-gradient(145deg,#392737,#302338 55%,#211927);
+
+.santa-track {
+  position:fixed;
+  top:12%;
+  left:0;
+  width:100%;
+  height:65px;
+  pointer-events:none;
+  z-index:19;
+  overflow:hidden;
 }
-.gold-section{
- background:linear-gradient(145deg,#352a30,#211927);
+
+.sleigh {
+  position:absolute;
+  left:-260px;
+  white-space:nowrap;
+  font-size:34px;
+  animation:santaRide 22s linear infinite;
+  animation-delay:5s;
 }
-.outline-card{
- border:1px solid var(--line);
- padding:25px;
- background:#ffffff06;
+
+@keyframes santaRide {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(calc(100vw + 540px)); }
 }
-.pill{
- display:inline-block;
- border:1px solid var(--line);
- border-radius:30px;
- padding:9px 17px;
- color:var(--gold);
- font-family:Montserrat,sans-serif;
- font-size:9px;
- letter-spacing:2px;
+
+body {
+  background:
+    radial-gradient(ellipse at top,#55304b 0%,transparent 55%),
+    linear-gradient(180deg,#190f20,#281525 55%,#160e19);
 }
-.action{
- padding:14px 25px;
- background:transparent;
- border:1px solid var(--gold);
- color:var(--gold);
- font-family:Montserrat,sans-serif;
- font-size:10px;
- letter-spacing:2px;
- transition:.25s;
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 20px;
+  position:relative;
 }
-.action:hover{background:var(--gold);color:var(--night)}
-.primary{
- background:var(--pink);
- border:1px solid var(--pink);
- color:var(--night);
+
+.hero-card {
+  width:min(100%,720px);
+  padding:45px 25px;
+  border:1px solid #d9b77b66;
+  border-radius:25px;
+  background:#241622e8;
+  box-shadow:0 20px 70px #0008;
 }
-.primary:hover{background:transparent;color:var(--pink)}
-#intro{
- position:fixed;
- inset:0;
- z-index:10000;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- padding:25px;
- text-align:center;
- background:
- radial-gradient(ellipse at 50% 40%,#69445c 0%,#38263b 42%,#211927 100%);
- transition:opacity 1s ease,visibility 1s ease;
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  text-transform:uppercase;
 }
-#intro:before,#intro:after{
- content:"";
- position:absolute;
- width:270px;height:270px;
- border:1px solid #e5c79b30;
- border-radius:50%;
- pointer-events:none;
+
+h1 {
+  font-size:clamp(38px,9vw,75px);
+  line-height:1.08;
+  font-weight:normal;
+  margin:25px 0;
 }
-#intro:after{width:330px;height:330px}
-#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.intro-star{font-size:34px;color:var(--gold);animation:twinkle 2s infinite}
-#intro h1{
- font-size:clamp(48px,12vw,86px);
- font-weight:300;
- line-height:.95;
- margin:22px 0;
+
+h2 {
+  color:var(--gold);
+  font-size:clamp(27px,6vw,42px);
+  font-weight:normal;
 }
-#intro .script{font-size:clamp(55px,13vw,95px)}
-.intro-copy{
- max-width:340px;
- font-size:20px;
- line-height:1.7;
- color:var(--blush);
+
+h3 {
+  color:var(--gold);
+  font-weight:normal;
+  font-size:23px;
 }
-.enter-button{
- margin-top:28px;
- padding:17px 34px;
- border-radius:50px;
- border:1px solid var(--gold);
- background:var(--gold);
- color:var(--night);
- font-family:Montserrat,sans-serif;
- font-size:10px;
- letter-spacing:3px;
- position:relative;
- z-index:2;
+
+p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:16px;
 }
-.enter-button:active{transform:scale(.97)}
-.hero{
- min-height:100svh;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- padding:85px 20px;
- background:
- radial-gradient(ellipse at 50% 40%,#65425a 0%,#39283c 44%,#211927 100%);
+
+button,.gift-button {
+  border:1px solid var(--gold);
+  background:linear-gradient(135deg,#d6a66e,#a75d70);
+  color:#241421;
+  border-radius:30px;
+  padding:14px 24px;
+  font-weight:bold;
+  margin:8px 4px;
 }
-.hero:before{
- content:"";
- position:absolute;
- inset:15px;
- border:1px solid #e5c79b40;
- pointer-events:none;
+
+button:active {
+  opacity:.8;
 }
-.hero h1{
- font-size:clamp(52px,13vw,108px);
- font-weight:300;
- line-height:.87;
- margin:28px 0 15px;
+
+.secondary {
+  color:var(--gold);
+  background:transparent;
+  border:1px solid #d9b77b77;
 }
-.hero h1 span{display:block}
-.hero .script{font-size:clamp(60px,14vw,110px)}
-.hero-copy{
- max-width:440px;
- font-size:23px;
- color:var(--blush);
- line-height:1.6;
+
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:linear-gradient(150deg,#190f20,#48243c);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
 }
-.hero-rose{font-size:75px;margin:24px 0;filter:drop-shadow(0 0 20px #e8a9bc77)}
-.hero-bottom{
- margin-top:40px;
- font-family:Montserrat,sans-serif;
- font-size:9px;
- letter-spacing:3px;
- color:var(--gold);
+
+#intro.hidden {
+  display:none;
 }
-.floating-heart{
- position:absolute;
- color:#f1c8d3;
- opacity:.5;
- animation:float 7s ease-in-out infinite;
- pointer-events:none;
+
+.intro-card {
+  max-width:550px;
+  border:1px solid #d9b77b77;
+  padding:40px 25px;
+  border-radius:25px;
+  background:#211521;
 }
-.floating-heart:nth-child(1){top:15%;left:12%;font-size:23px}
-.floating-heart:nth-child(2){top:25%;right:12%;font-size:16px;animation-delay:2s}
-.floating-heart:nth-child(3){bottom:20%;left:18%;font-size:19px;animation-delay:1s}
-.floating-heart:nth-child(4){bottom:16%;right:15%;font-size:26px;animation-delay:3s}
-@keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
-@keyframes twinkle{50%{opacity:.4;transform:scale(.9)}}
-.topbar{
- position:sticky;
- top:0;
- z-index:500;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- padding:12px 16px;
- background:#211927eF;
- border-bottom:1px solid #e5c79b30;
- backdrop-filter:blur(12px);
+
+.music-control {
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  z-index:30;
+  border-radius:50px;
+  padding:12px 17px;
+  background:#43243d;
+  color:var(--gold);
+  border:1px solid var(--gold);
 }
-.brand{
- color:var(--gold);
- font-family:'Great Vibes',cursive;
- font-size:27px;
+
+main {
+  max-width:900px;
+  margin:auto;
+  padding:20px;
 }
-.top-actions{display:flex;gap:8px}
-.top-actions button{
- background:transparent;
- border:1px solid #e5c79b55;
- color:var(--gold);
- padding:8px 11px;
- font-size:11px;
+
+section {
+  padding:65px 10px;
+  border-bottom:1px solid #d9b77b33;
+  text-align:center;
 }
-.music-status{
- font-family:Montserrat,sans-serif;
- font-size:8px;
- letter-spacing:1px;
- color:var(--muted);
+
+.paper {
+  background:#fff3e7;
+  color:#503346;
+  border-radius:15px;
+  padding:28px 23px;
+  margin:25px auto;
+  max-width:700px;
+  box-shadow:0 12px 35px #0005;
+  text-align:left;
+  line-height:2;
 }
-.letter-envelope{
- max-width:650px;
- margin:35px auto;
- padding:13px;
- border:1px solid var(--line);
- background:#ffffff07;
+
+.paper p {
+  color:#634657;
 }
-.letter-paper{
- background:#f7e8df;
- color:#49313d;
- padding:35px 25px;
- text-align:left;
- position:relative;
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-top:25px;
 }
-.letter-paper:before{
- content:"";
- position:absolute;
- inset:9px;
- border:1px solid #b78a8a66;
- pointer-events:none;
+
+.card {
+  background:#352034;
+  border:1px solid #d9b77b55;
+  border-radius:18px;
+  padding:23px 17px;
+  text-align:center;
 }
-.letter-paper .script{font-size:50px;color:#a45e78}
-.letter-paper p{
- font-size:21px;
- line-height:1.85;
- position:relative;
+
+.card p {
+  font-size:15px;
 }
-.letter-sign{
- font-family:'Great Vibes',cursive;
- font-size:39px;
- color:#a45e78;
- text-align:right;
+
+.gift {
+  min-height:150px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
- max-width:760px;
- margin:35px auto;
+
+.gift-content {
+  display:none;
+  margin-top:15px;
+  color:var(--cream);
+  line-height:1.8;
 }
-.tile{
- min-width:0;
- border:1px solid var(--line);
- background:linear-gradient(145deg,#ffffff0b,#ffffff03);
- color:var(--cream);
- padding:22px 12px;
- text-align:center;
- transition:.3s;
+
+.gift-content.open {
+  display:block;
 }
-.tile:hover{transform:translateY(-5px);border-color:var(--pink)}
-.tile-icon{font-size:39px;display:block;margin-bottom:12px}
-.tile-title{font-size:23px;color:var(--pink);display:block}
-.tile small{
- display:block;
- font-family:Montserrat,sans-serif;
- color:var(--gold);
- font-size:8px;
- letter-spacing:2px;
- margin-top:7px;
+
+.big-heart {
+  font-size:42px;
+  color:#e9a6ae;
 }
-.tile-note{font-size:16px;color:var(--muted);display:block;margin-top:6px}
-.gift-grid .tile{min-height:160px}
-.reason-grid .tile{min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.open-when-grid .tile{min-height:130px}
-.modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:9000;
- align-items:center;
- justify-content:center;
- padding:18px;
- background:#100b13eF;
+
+.timeline {
+  max-width:600px;
+  margin:30px auto;
+  text-align:left;
 }
-.modal.open{display:flex}
-.modal-box{
- width:100%;
- max-width:470px;
- padding:32px 25px;
- text-align:center;
- border:1px solid var(--gold);
- background:linear-gradient(145deg,#493247,#281e2d);
- animation:rise .35s ease;
- max-height:85vh;
- overflow:auto;
+
+.timeline div {
+  border-left:2px solid var(--gold);
+  padding:5px 20px 25px;
+  margin-left:12px;
 }
-.modal-box .script{font-size:48px}
-.modal-box p{font-size:23px;line-height:1.8;color:var(--blush)}
-.close-modal{margin-top:15px}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.reminder-card{
- max-width:600px;
- margin:25px auto;
- padding:28px;
- border:1px solid var(--line);
- background:#ffffff08;
+
+.timeline strong {
+  color:var(--gold);
 }
-.reminder-card .reminder-icon{font-size:45px}
-.reminder-card h3{font-size:30px;font-weight:400;color:var(--pink);margin:10px}
-.reminder-card p{font-size:21px;line-height:1.8;color:var(--muted)}
-.reminder-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.timeline{
- max-width:620px;
- margin:40px auto;
- text-align:left;
+
+.secret {
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  border:1px dashed var(--gold);
+  border-radius:15px;
 }
-.timeline-item{
- display:grid;
- grid-template-columns:45px 1fr;
- gap:17px;
- padding:22px 0;
- border-bottom:1px solid #e5c79b30;
+
+.secret.show {
+  display:block;
 }
-.timeline-icon{font-size:26px;color:var(--gold)}
-.timeline-item h3{margin:0 0 8px;font-size:27px;font-weight:400;color:var(--pink)}
-.timeline-item p{margin:0;color:var(--muted);font-size:19px;line-height:1.7}
-.bouquet{
- font-size:70px;
- line-height:1.5;
- letter-spacing:7px;
- margin:25px 0;
- animation:float 5s infinite;
+
+textarea,input {
+  width:100%;
+  max-width:600px;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #d9b77b88;
+  background:#241622;
+  color:white;
+  margin:10px 0;
 }
-.bouquet-caption{font-family:'Great Vibes',cursive;font-size:43px;color:var(--pink)}
-#secret-room{
- display:none;
- max-width:650px;
- margin:30px auto;
- padding:30px;
- background:#ffffff08;
- border:1px solid var(--gold);
- animation:rise .5s;
+
+footer {
+  text-align:center;
+  padding:45px 15px;
+  color:var(--gold);
 }
-#secret-room.open{display:block}
-#secret-room p{font-size:22px;line-height:1.8}
-.quiz-card{
- max-width:560px;
- margin:30px auto;
- padding:25px;
- border:1px solid var(--line);
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#000b;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
-.quiz-question{font-size:27px;color:var(--pink);margin-bottom:20px}
-.quiz-options{display:grid;gap:10px}
-.quiz-options button{
- padding:13px;
- background:#ffffff08;
- border:1px solid #e5c79b55;
- color:var(--cream);
- font-size:18px;
+
+.modal.show {
+  display:flex;
 }
-.quiz-options button:hover{background:#d89aaa22}
-#quiz-result{font-size:21px;color:var(--gold);min-height:50px;margin-top:20px}
-.coupon{
- padding:22px;
- border:1px dashed var(--gold);
- background:#ffffff07;
- min-height:140px;
+
+.modal-box {
+  max-width:500px;
+  width:100%;
+  padding:30px;
+  text-align:center;
+  background:#321d30;
+  border:1px solid var(--gold);
+  border-radius:20px;
 }
-.coupon h3{font-size:27px;font-weight:400;color:var(--pink)}
-.coupon p{font-size:18px;color:var(--muted)}
-.promise-list{
- max-width:620px;
- margin:30px auto;
- text-align:left;
-}
-.promise-row{
- display:flex;
- align-items:flex-start;
- gap:13px;
- padding:14px 0;
- border-bottom:1px solid #e5c79b2a;
- font-size:21px;
- color:var(--muted);
-}
-.promise-row span{color:var(--gold)}
-.wish-input{
- width:100%;
- padding:15px;
- background:#ffffff0b;
- border:1px solid #e5c79b77;
- color:var(--cream);
- font:18px 'Cormorant Garamond',serif;
- margin:10px 0;
-}
-.wish-input::placeholder{color:#cbb8c2}
-#wish-result{
- min-height:55px;
- margin-top:18px;
- color:var(--pink);
- font-size:22px;
-}
-.affirmation{
- font-family:'Great Vibes',cursive;
- font-size:48px;
- color:var(--pink);
- margin:20px 0;
-}
-.secret-code{
- max-width:400px;
- margin:20px auto;
- display:flex;
- gap:8px;
-}
-.secret-code input{
- flex:1;
- min-width:0;
- background:#ffffff0b;
- border:1px solid var(--line);
- padding:12px;
- color:var(--cream);
- text-align:center;
-}
-#code-result{color:var(--gold);font-size:20px;min-height:45px}
-#ending{
- display:none;
- position:fixed;
- inset:0;
- z-index:11000;
- background:radial-gradient(ellipse at center,#68445d,#302238 60%,#211927);
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- padding:25px;
-}
-#ending.open{display:flex}
-#ending h1{font-size:clamp(46px,12vw,85px);font-weight:300;line-height:1;color:var(--pink)}
-#ending p{font-size:22px;line-height:1.7;max-width:430px}
-.snow{
- position:fixed;
- top:-20px;
- z-index:8000;
- pointer-events:none;
- color:white;
- animation:snowfall linear forwards;
-}
-@keyframes snowfall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-footer{
- padding:55px 20px;
- text-align:center;
- border-top:1px solid #e5c79b30;
- color:var(--muted);
- line-height:2;
-}
-footer .script{font-size:42px}
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:420px){
- .section{padding:70px 17px}
- .letter-paper{padding:30px 19px}
- .tile{padding:18px 9px}
- .tile-title{font-size:20px}
- .topbar{padding:10px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+
+@media(max-width:500px) {
+  .hero-card {padding:35px 18px;}
+  section {padding:48px 5px;}
+  .paper {padding:22px 17px;}
 }
 </style>
 </head>
 
 <body>
 
-<audio id="song" preload="auto">
- <source src="assets/christmas-song.mp3" type="audio/mpeg">
+<canvas id="snow"></canvas>
+
+<div class="santa-track">
+  <div class="sleigh">🦌 🦌 🎅🏻 🛷</div>
+</div>
+
+<audio id="song" loop preload="auto">
+  <source src="assets/christmas-song.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ENTRANCE -->
 <div id="intro">
- <div class="intro-star">✧</div>
- <div class="kicker">A letter from somewhere in my heart</div>
- <h1>For my favourite<br>girl in the world</h1>
- <div class="script">Affrodia ♡</div>
- <p class="intro-copy">I made a little universe for you. Take your time. There are surprises hidden everywhere.</p>
- <button class="enter-button" id="enterButton" type="button" onclick="enterWorld()">OPEN YOUR WORLD &nbsp; ♡</button>
- <div class="kicker" style="margin-top:30px">A thousand little reasons · Christmas edition</div>
+  <div class="intro-card">
+    <div class="eyebrow">A Christmas surprise</div>
+    <div class="big-heart">♡</div>
+    <h1>For My Affrodia</h1>
+    <p>A little Christmas world, created with love, just for you.</p>
+    <p>There are letters to read, gifts to open and little surprises waiting.</p>
+    <button onclick="enterWorld()">Enter Our Christmas World ♡</button>
+    <p style="font-size:12px">Made with love, from my heart to yours.</p>
+  </div>
 </div>
 
-<!-- MUSIC AND NAVIGATION -->
-<div class="topbar">
- <div class="brand">For Affrodia ♡</div>
- <div class="top-actions">
-  <span class="music-status" id="musicStatus">MUSIC READY</span>
-  <button type="button" id="musicButton">♫ Music</button>
- </div>
-</div>
+<button class="music-control" onclick="toggleMusic()" id="musicButton">♫ Music</button>
 
-<!-- 01 HERO -->
-<header class="hero" id="home">
- <span class="floating-heart">♡</span>
- <span class="floating-heart">✧</span>
- <span class="floating-heart">♡</span>
- <span class="floating-heart">✦</span>
- <div class="kicker">December 25 · A world made with love</div>
- <h1>A thousand<br><span class="script">little reasons</span><span>to adore you.</span></h1>
- <p class="hero-copy">And somehow, even a thousand pages would never be enough to tell you everything.</p>
- <div class="hero-rose">🌹</div>
- <div class="hero-bottom">SCROLL SLOWLY · YOUR SURPRISES ARE WAITING ↓</div>
-</header>
+<main>
 
-<!-- 02 WELCOME -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">01 · A little welcome</div>
-  <h2>Welcome to your<br><em>little universe.</em></h2>
-  <p class="section-intro">This isn't just a website. It's a collection of feelings, little reminders, silly surprises, promises and words I wanted you to find one day at a time.</p>
-  <div class="divider">✧ ♡ ✧</div>
-  <div class="pill">MADE ESPECIALLY FOR YOU</div>
- </div>
-</section>
-
-<!-- 03 MAIN LETTER -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">02 · The first letter</div>
-  <h2>Before anything else,<br><em>read this.</em></h2>
-  <div class="letter-envelope">
-   <div class="letter-paper">
-    <div class="script">My dearest Affrodia,</div>
-    <p>Sometimes I wish I could collect all the beautiful things in this world and place them in front of you. Every flower, every star, every sunrise and every little thing that makes someone smile.</p>
-    <p>But I know that even all those things together would not express everything I want to say.</p>
-    <p>You are not special because you have to do something extraordinary. You are special simply because you are you. Your dreams, your thoughts, your little habits, your laughter and even the days when you feel a little lost.</p>
-    <p>I hope you never feel that you have to earn kindness or prove that you deserve happiness. You already deserve it.</p>
-    <p>So take a deep breath, smile a little, and remember that someone made this entire little world just to remind you how precious you are.</p>
-    <div class="letter-sign">With all my heart ♡</div>
-   </div>
+<section class="hero">
+  <div class="hero-card">
+    <div class="eyebrow">December 25 · Our little universe</div>
+    <h1>Merry Christmas,<br>My Love ♡</h1>
+    <p>To the girl who makes ordinary days feel magical.</p>
+    <div class="big-heart">♥</div>
+    <p>May every little snowflake remind you that someone is thinking of you.</p>
+    <button onclick="goTo('letter')">Read Your First Letter</button>
   </div>
- </div>
 </section>
 
-<!-- 04 REASONS -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">03 · A thousand reasons</div>
-  <h2>Twenty little reasons<br><em>why you're wonderful.</em></h2>
-  <p class="section-intro">Tap each one. A small reminder that your presence matters.</p>
-  <div class="grid reason-grid" id="reasonsGrid"></div>
- </div>
-</section>
+<section id="letter">
+  <div class="eyebrow">Letter number one</div>
+  <h2>My Dearest Affrodia ♡</h2>
+  <div class="paper">
+    My sweetest girl,
 
-<!-- 05 GIFTS -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">04 · The gift room</div>
-  <h2>Don't just look.<br><em>Open everything.</em></h2>
-  <p class="section-intro">There are twelve little presents. Every one has a different message.</p>
-  <div class="grid gift-grid" id="giftGrid"></div>
-  <p class="muted">P.S. There is no wrong order. Follow your heart. ♡</p>
- </div>
-</section>
+    <p>Merry Christmas, my love. I wish I could be beside you right now, holding your hand, watching the lights and sharing the little happiness of this beautiful day.</p>
 
-<!-- 06 OPEN WHEN -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">05 · Letters for different days</div>
-  <h2>Open when<br><em>you need me.</em></h2>
-  <p class="section-intro">Some letters are for days when you need a little extra kindness.</p>
-  <div class="grid open-when-grid" id="lettersGrid"></div>
- </div>
-</section>
+    <p>Even when distance separates us, you have a special place in my heart. I don't need a perfect Christmas. I just wish for more beautiful days with you.</p>
 
-<!-- 07 DAILY REMINDERS -->
-<section class="section soft-section">
- <div class="section-inner">
-  <div class="kicker">06 · Little daily reminders</div>
-  <h2>Hey, beautiful.<br><em>A gentle reminder.</em></h2>
-  <div class="reminder-card">
-   <div class="reminder-icon" id="reminderIcon">🌷</div>
-   <h3 id="reminderTitle">Take care of yourself.</h3>
-   <p id="reminderText">You deserve the same kindness that you give to everyone else.</p>
-   <div class="reminder-controls">
-    <button class="action" id="prevReminder">← Previous</button>
-    <button class="action primary" id="nextReminder">Another reminder ♡</button>
-   </div>
+    <p>Thank you for being part of my story. Thank you for every conversation, every smile, every little moment and every memory we are making together.</p>
+
+    <p>I hope this Christmas brings you warmth, peace, happiness and all the beautiful things you deserve.</p>
+
+    <p>Always remember: you are loved, you are precious and you matter to me.</p>
+
+    <p>With all my love,<br>Your Ajay ♡</p>
   </div>
- </div>
 </section>
 
-<!-- 08 WATER -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">07 · A tiny health reminder</div>
-  <h2>Have you had<br><em>some water?</em></h2>
-  <div style="font-size:65px;margin:20px">💧</div>
-  <p class="section-intro">A little sip. A little pause. A little moment to look after yourself. Your wellbeing matters.</p>
-  <button class="action" id="waterButton">I HAD SOME WATER ♡</button>
-  <p id="waterMessage" class="muted" style="font-size:19px;margin-top:18px"></p>
- </div>
-</section>
-
-<!-- 09 MORNING NOTE -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">08 · For your mornings</div>
-  <h2>A beautiful morning<br><em>starts with you.</em></h2>
-  <div class="outline-card">
-   <div class="script" style="font-size:48px">Good morning, sunshine.</div>
-   <p class="section-intro">Wake up gently. Don't rush your dreams. Don't compare your journey with anybody else's. You have your own beautiful path to follow.</p>
-   <p class="gold" style="font-size:22px">Today is another chance to be happy. ♡</p>
-  </div>
- </div>
-</section>
-
-<!-- 10 NIGHT NOTE -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">09 · For your nights</div>
-  <h2>When the world<br><em>gets quiet.</em></h2>
-  <div style="font-size:55px;margin:20px">🌙</div>
-  <p class="section-intro">Put your worries down for a little while. You don't have to solve everything tonight. Rest is not a reward. You deserve it.</p>
-  <div class="script" style="font-size:48px">Sleep peacefully, my star.</div>
- </div>
-</section>
-
-<!-- 11 STORY -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">10 · Our story</div>
-  <h2>Two people.<br><em>One beautiful chapter.</em></h2>
-  <p class="section-intro">Some moments become part of your heart. These are little landmarks in our story.</p>
-  <div class="timeline">
-   <div class="timeline-item">
-    <div class="timeline-icon">♡</div>
-    <div><h3>26 January</h3><p>A random meeting that became the beginning of something meaningful.</p></div>
-   </div>
-   <div class="timeline-item">
-    <div class="timeline-icon">✧</div>
-    <div><h3>21 February 2026</h3><p>A promise, a special moment and a new chapter to cherish.</p></div>
-   </div>
-   <div class="timeline-item">
-    <div class="timeline-icon">∞</div>
-    <div><h3>Everything ahead</h3><p>All the conversations, celebrations, adventures and ordinary moments still waiting to become memories.</p></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- 12 MEMORY JAR -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">11 · The memory jar</div>
-  <h2>A jar full of<br><em>little feelings.</em></h2>
-  <div style="font-size:75px;margin:20px">🏺</div>
-  <p class="section-intro">Pick a memory note. Let it remind you that the smallest moments can mean the most.</p>
-  <button class="action primary" id="memoryButton">PICK A LITTLE NOTE ♡</button>
-  <div id="memoryResult" class="outline-card" style="display:none;margin-top:25px;font-size:23px;line-height:1.8;color:var(--pink)"></div>
- </div>
-</section>
-
-<!-- 13 ROSE GARDEN -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">12 · Your virtual bouquet</div>
-  <h2>A garden of roses<br><em>just for you.</em></h2>
-  <div class="bouquet">🌹 🌷 🌹<br>🌸 🌹 🌸</div>
-  <div class="bouquet-caption">Every flower is a little thought of you.</div>
-  <p class="section-intro">You cannot keep these flowers in a vase, but you can keep the feeling behind them.</p>
-  <button class="action" id="roseButton">SEND ME ANOTHER FLOWER ♡</button>
-  <p id="roseMessage" class="muted" style="font-size:20px"></p>
- </div>
-</section>
-
-<!-- 14 QUIZ -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">13 · A tiny love game</div>
-  <h2>A little game<br><em>for your smile.</em></h2>
-  <p class="section-intro">There are no difficult questions. Just choose what feels right.</p>
-  <div class="quiz-card">
-   <div class="quiz-question" id="quizQuestion">What is the best part of a beautiful day?</div>
-   <div class="quiz-options" id="quizOptions"></div>
-   <div id="quizResult"></div>
-   <button class="action" id="nextQuiz" style="margin-top:15px">NEXT QUESTION →</button>
-  </div>
- </div>
-</section>
-
-<!-- 15 PROMISES -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">14 · Little promises</div>
-  <h2>Not perfect promises.<br><em>Meaningful ones.</em></h2>
-  <div class="promise-list">
-   <div class="promise-row"><span>♡</span> I will always respect your dreams and individuality.</div>
-   <div class="promise-row"><span>♡</span> I will try to listen before I judge.</div>
-   <div class="promise-row"><span>♡</span> I will celebrate your achievements, big and small.</div>
-   <div class="promise-row"><span>♡</span> I will never ask you to hide your feelings.</div>
-   <div class="promise-row"><span>♡</span> I will keep making room for laughter and kindness.</div>
-   <div class="promise-row"><span>♡</span> I will keep learning how to love better.</div>
-  </div>
- </div>
-</section>
-
-<!-- 16 COUPONS -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">15 · Your little coupon book</div>
-  <h2>Redeem a little<br><em>happiness.</em></h2>
-  <p class="section-intro">Tap a coupon to reveal your imaginary gift.</p>
-  <div class="grid" id="couponGrid"></div>
- </div>
-</section>
-
-<!-- 17 DREAMS -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">16 · Your dreams matter</div>
-  <h2>Tell the stars<br><em>what you wish for.</em></h2>
-  <div style="font-size:60px;margin:20px">🌠</div>
-  <p class="section-intro">Make a little wish. It doesn't need to be big. It just needs to matter to you.</p>
-  <input class="wish-input" id="wishInput" maxlength="180" placeholder="Write a little wish here...">
-  <button class="action primary" id="wishButton">SEND MY WISH TO THE STARS</button>
-  <div id="wishResult"></div>
- </div>
-</section>
-
-<!-- 18 SELF LOVE -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">17 · A note about you</div>
-  <h2>Never forget<br><em>your own worth.</em></h2>
-  <div class="affirmation">You are enough.</div>
-  <p class="section-intro">You are allowed to grow slowly. You are allowed to change your mind. You are allowed to have difficult days. Your worth is not measured by how much you achieve or how much you do for others.</p>
-  <div class="divider">✧ ♡ ✧</div>
-  <p class="gold" style="font-size:24px">Be gentle with yourself, beautiful.</p>
- </div>
-</section>
-
-<!-- 19 SECRET ROOM -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">18 · A hidden room</div>
-  <h2>Some things are<br><em>better discovered.</em></h2>
-  <p class="section-intro">A little secret is waiting behind this door.</p>
-  <button class="action primary" id="secretButton">UNLOCK MY SECRET ROOM ♡</button>
-  <div id="secret-room">
-   <div class="script" style="font-size:53px">A secret from my heart</div>
-   <p>Out of all the people, places and possibilities in this enormous world, it is a beautiful thing that our paths crossed.</p>
-   <p>I don't need every day to be extraordinary. Sometimes a simple conversation, a shared laugh or a peaceful moment is more than enough.</p>
-   <p class="gold">You are a part of my favourite story. ♡</p>
-  </div>
- </div>
-</section>
-
-<!-- 20 CODE SECRET -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">19 · The secret code</div>
-  <h2>Can you discover<br><em>the little password?</em></h2>
-  <p class="section-intro">Hint: the month of the promise we celebrate.</p>
-  <div class="secret-code">
-   <input id="secretCode" maxlength="20" placeholder="Enter the secret word">
-   <button class="action" id="checkCode">UNLOCK</button>
-  </div>
-  <div id="code-result"></div>
- </div>
-</section>
-
-<!-- 21 DISTANCE -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">20 · No distance can erase a feeling</div>
-  <h2>Even across miles,<br><em>you matter.</em></h2>
-  <div style="font-size:60px;margin:20px">🌍</div>
-  <p class="section-intro">Different skies can exist above two people, but a kind thought can travel anywhere. Whenever the day feels long, remember that you are worthy of care, comfort and happiness.</p>
-  <div class="script" style="font-size:45px">Sending you a hug ♡</div>
- </div>
-</section>
-
-<!-- 22 FUTURE -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">21 · A letter to tomorrow</div>
-  <h2>To the days<br><em>we haven't lived yet.</em></h2>
-  <div class="letter-envelope">
-   <div class="letter-paper">
-    <div class="script">Dear future us,</div>
-    <p>I hope we remember to enjoy the little things. I hope we keep laughing at silly jokes, sharing our thoughts, supporting one another and finding new reasons to be grateful.</p>
-    <p>I hope the dreams we have today become beautiful memories tomorrow.</p>
-    <p>And I hope we never become too busy to appreciate the people who make our lives meaningful.</p>
-    <div class="letter-sign">See you in the future ♡</div>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- 23 FIVE SENSES -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">22 · Imagine this little moment</div>
-  <h2>A peaceful little<br><em>dream date.</em></h2>
+<section>
+  <div class="eyebrow">A little list from my heart</div>
+  <h2>12 Reasons I Love You</h2>
   <div class="grid">
-   <div class="tile"><span class="tile-icon">🌷</span><span class="tile-title">A garden</span><span class="tile-note">Flowers everywhere</span></div>
-   <div class="tile"><span class="tile-icon">🕯️</span><span class="tile-title">Soft lights</span><span class="tile-note">A warm evening</span></div>
-   <div class="tile"><span class="tile-icon">☕</span><span class="tile-title">Something warm</span><span class="tile-note">A favourite drink</span></div>
-   <div class="tile"><span class="tile-icon">🎶</span><span class="tile-title">Our song</span><span class="tile-note">A gentle melody</span></div>
-   <div class="tile"><span class="tile-icon">🌙</span><span class="tile-title">The night sky</span><span class="tile-note">A million stars</span></div>
-   <div class="tile"><span class="tile-icon">♡</span><span class="tile-title">Good company</span><span class="tile-note">The best part</span></div>
+    <div class="card">♡ <h3>Your Smile</h3><p>It makes even an ordinary day special.</p></div>
+    <div class="card">♡ <h3>Your Voice</h3><p>One of my favourite sounds in the world.</p></div>
+    <div class="card">♡ <h3>Your Heart</h3><p>There is something beautiful about you.</p></div>
+    <div class="card">♡ <h3>Your Little Habits</h3><p>The little things make you, you.</p></div>
+    <div class="card">♡ <h3>Your Laugh</h3><p>A happiness I never want to lose.</p></div>
+    <div class="card">♡ <h3>Your Presence</h3><p>You make my world feel warmer.</p></div>
+    <div class="card">♡ <h3>Your Kindness</h3><p>It makes me admire you more.</p></div>
+    <div class="card">♡ <h3>Your Dreams</h3><p>I want to see you achieve them all.</p></div>
+    <div class="card">♡ <h3>Your Strength</h3><p>You are stronger than you realise.</p></div>
+    <div class="card">♡ <h3>Your Cuteness</h3><p>Even your smallest expressions.</p></div>
+    <div class="card">♡ <h3>Our Memories</h3><p>Every little moment is precious.</p></div>
+    <div class="card">♡ <h3>Simply You</h3><p>Because you are my favourite person.</p></div>
   </div>
- </div>
 </section>
 
-<!-- 24 LITTLE THINGS -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">23 · Little things to remember</div>
-  <h2>Save these little<br><em>reminders.</em></h2>
-  <div class="promise-list">
-   <div class="promise-row"><span>✧</span> You don't have to reply to everyone immediately.</div>
-   <div class="promise-row"><span>✧</span> Taking a break does not make you lazy.</div>
-   <div class="promise-row"><span>✧</span> Your feelings deserve to be heard.</div>
-   <div class="promise-row"><span>✧</span> You can start again whenever you need to.</div>
-   <div class="promise-row"><span>✧</span> You are allowed to say no.</div>
-   <div class="promise-row"><span>✧</span> Your dreams deserve your time.</div>
-   <div class="promise-row"><span>✧</span> You never need to be anyone else.</div>
+<section id="gifts">
+  <div class="eyebrow">Santa left something for you</div>
+  <h2>12 Little Christmas Gifts 🎁</h2>
+  <p>Tap each present to discover what's inside.</p>
+
+  <div class="grid">
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 01</h3><button onclick="openGift(1)">Open gift</button><div id="gift1" class="gift-content">One thousand kisses, saved for the day I see you. 💋</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 02</h3><button onclick="openGift(2)">Open gift</button><div id="gift2" class="gift-content">A lifetime supply of hugs. 🤗</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 03</h3><button onclick="openGift(3)">Open gift</button><div id="gift3" class="gift-content">A promise to listen whenever you need me. ♡</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 04</h3><button onclick="openGift(4)">Open gift</button><div id="gift4" class="gift-content">A special date together in our future. ✨</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 05</h3><button onclick="openGift(5)">Open gift</button><div id="gift5" class="gift-content">A thousand reasons to smile. 🌹</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 06</h3><button onclick="openGift(6)">Open gift</button><div id="gift6" class="gift-content">One warm forehead kiss every morning. 💗</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 07</h3><button onclick="openGift(7)">Open gift</button><div id="gift7" class="gift-content">A safe place to share your feelings. 🏡</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 08</h3><button onclick="openGift(8)">Open gift</button><div id="gift8" class="gift-content">A beautiful adventure waiting for us. 🌍</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 09</h3><button onclick="openGift(9)">Open gift</button><div id="gift9" class="gift-content">A reminder that you are enough. ♡</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 10</h3><button onclick="openGift(10)">Open gift</button><div id="gift10" class="gift-content">A thousand more conversations. ☎️</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 11</h3><button onclick="openGift(11)">Open gift</button><div id="gift11" class="gift-content">A little more patience, care and understanding. 🌷</div></div>
+    <div class="card gift"><div class="big-heart">🎁</div><h3>Gift 12</h3><button onclick="openGift(12)">Open gift</button><div id="gift12" class="gift-content">My favourite gift is still you. ❤️</div></div>
   </div>
- </div>
 </section>
 
-<!-- 25 CHRISTMAS -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">24 · Christmas wishes</div>
-  <div style="font-size:75px">🎄</div>
-  <h2>Merry Christmas,<br><em>my beautiful girl.</em></h2>
-  <p class="section-intro">May this season bring you warmth, peace, little adventures, beautiful surprises and all the reasons in the world to smile.</p>
-  <div class="script" style="font-size:48px">You deserve magic. ♡</div>
- </div>
-</section>
-
-<!-- 26 A FINAL LETTER -->
-<section class="section">
- <div class="section-inner">
-  <div class="kicker">25 · Before you leave</div>
-  <h2>One last letter<br><em>for your heart.</em></h2>
-  <div class="letter-envelope">
-   <div class="letter-paper">
-    <div class="script">My favourite person,</div>
-    <p>If you have reached this far, you have opened gifts, read letters, discovered little secrets and explored a world made for you.</p>
-    <p>I hope at least one part made you smile. I hope you found a reminder you needed. And I hope you know that you deserve beautiful things, not just on Christmas, but every day.</p>
-    <p>Never stop being curious. Never stop dreaming. Never forget that you are your own wonderful person, with a life and a future full of possibilities.</p>
-    <p>Thank you for being part of this story.</p>
-    <div class="letter-sign">Always with love ♡</div>
-   </div>
+<section>
+  <div class="eyebrow">For the days you need a little love</div>
+  <h2>Open When... 💌</h2>
+  <div class="grid">
+    <div class="card"><h3>When You're Sad</h3><button onclick="showMessage('sad')">Open letter</button></div>
+    <div class="card"><h3>When You Miss Me</h3><button onclick="showMessage('miss')">Open letter</button></div>
+    <div class="card"><h3>When You Feel Tired</h3><button onclick="showMessage('tired')">Open letter</button></div>
+    <div class="card"><h3>When You Can't Sleep</h3><button onclick="showMessage('sleep')">Open letter</button></div>
+    <div class="card"><h3>When You Doubt Yourself</h3><button onclick="showMessage('doubt')">Open letter</button></div>
+    <div class="card"><h3>When You Need a Smile</h3><button onclick="showMessage('smile')">Open letter</button></div>
   </div>
- </div>
 </section>
 
-<!-- 27 FINAL -->
-<section class="section pink-section">
- <div class="section-inner">
-  <div class="kicker">26 · The final page</div>
-  <div style="font-size:70px">💗</div>
-  <h2>A thousand little reasons.<br><em>One special Affrodia.</em></h2>
-  <p class="section-intro">This little universe ends here, but you can return whenever you want to read a letter, open a gift or find a reminder.</p>
-  <div class="script" style="font-size:55px">You are loved. ♡</div>
-  <button class="action" id="backTop" style="margin-top:25px">START THE JOURNEY AGAIN ↑</button>
- </div>
+<section>
+  <div class="eyebrow">Our little history</div>
+  <h2>Our Story ♡</h2>
+  <div class="timeline">
+    <div><strong>26 January 2026</strong><p>The day our paths crossed on a random app. A small beginning that became something special.</p></div>
+    <div><strong>21 February 2026</strong><p>A promise made at 12:49 AM. A beautiful moment in our story.</p></div>
+    <div><strong>Today and tomorrow</strong><p>More memories to create, more laughter to share and more dreams to make real.</p></div>
+  </div>
 </section>
+
+<section>
+  <div class="eyebrow">A little reminder for every day</div>
+  <h2>Daily Love Notes 🌷</h2>
+  <div class="grid">
+    <div class="card"><h3>Morning</h3><p>Good morning, beautiful. Drink some water, take a deep breath and remember that you are loved.</p></div>
+    <div class="card"><h3>Afternoon</h3><p>Don't forget to eat properly. Take care of yourself, my favourite girl.</p></div>
+    <div class="card"><h3>Evening</h3><p>Leave some space for yourself. You deserve rest after a long day.</p></div>
+    <div class="card"><h3>Night</h3><p>Sleep peacefully. May your dreams be as lovely as your smile.</p></div>
+  </div>
+  <p>These are little notes on this page, not phone notifications.</p>
+</section>
+
+<section>
+  <div class="eyebrow">A promise from me</div>
+  <h2>My Promises to You</h2>
+  <div class="paper">
+    <p>♡ I will try to listen before judging.</p>
+    <p>♡ I will respect your feelings and your space.</p>
+    <p>♡ I will celebrate your achievements.</p>
+    <p>♡ I will encourage your dreams.</p>
+    <p>♡ I will keep learning how to love better.</p>
+    <p>♡ I will never forget that love needs care, patience and honesty.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A secret corner</div>
+  <h2>The Secret Room 🔐</h2>
+  <p>There is one more little message waiting for you.</p>
+  <input id="secretCode" placeholder="Enter the secret word">
+  <button onclick="unlockSecret()">Unlock my surprise</button>
+  <div id="secretMessage" class="secret">
+    <div class="big-heart">♥</div>
+    <h3>The Man Who Owns My Heart</h3>
+    <p>That's how I want you to remember me: someone who wants to keep choosing you with love, respect and care.</p>
+    <p>Our little story is still being written. ♡</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A little wish from you</div>
+  <h2>Your Christmas Wish ✨</h2>
+  <p>If you could make one wish for our future, what would it be?</p>
+  <textarea id="wish" rows="4" placeholder="Write your wish here..."></textarea>
+  <button onclick="saveWish()">Keep my wish on this page</button>
+  <p id="wishStatus"></p>
+</section>
+
+<section>
+  <div class="eyebrow">One last letter</div>
+  <h2>Until We Meet ♡</h2>
+  <div class="paper">
+    <p>My love,</p>
+    <p>Christmas lights will fade, the snow will melt and the calendar will turn, but I hope we keep finding little reasons to make each other happy.</p>
+    <p>I wish for the day when we don't have to say goodnight through a screen. Until then, let's keep making memories, supporting each other and believing in the beautiful moments ahead.</p>
+    <p>Be happy. Be healthy. Keep smiling. And never forget how special you are.</p>
+    <p>Merry Christmas, Affrodia. ♡</p>
+    <p>Forever cheering for you,<br>Ajay ❤️</p>
+  </div>
+  <div class="big-heart">🎄 ❤️ 🎄</div>
+  <h2>Merry Christmas, My Girl.</h2>
+  <p>My favourite part of this Christmas is having you in my story.</p>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Read Again ♡</button>
+</section>
+
+</main>
 
 <footer>
- <div class="script">For Affrodia, with love.</div>
- A little corner of our universe.<br>
- <span class="gold">Christmas · December 25</span><br>
- <small>Made with a thousand little feelings ♡</small>
+  <div class="big-heart">♡</div>
+  Made with love for Affrodia<br>
+  A little Christmas world for two hearts.
 </footer>
 
-<!-- POPUP -->
-<div class="modal" id="modal">
- <div class="modal-box">
-  <div class="script" id="modalTitle">A little surprise</div>
-  <div class="divider">✧ ♡ ✧</div>
-  <p id="modalText"></p>
-  <button class="action close-modal" id="closeModal">CLOSE WITH LOVE</button>
- </div>
-</div>
-
-<!-- SONG ENDING -->
-<div id="ending">
- <div style="font-size:75px">🌹</div>
- <div class="kicker">THE SONG MAY END</div>
- <h1>But this little<br>story stays.</h1>
- <div class="script" style="font-size:clamp(45px,11vw,75px)">You will always be special. ♡</div>
- <p>Thank you for exploring this little world. Merry Christmas, Affrodia.</p>
- <button class="action" id="reopenEnding">VISIT THE WORLD AGAIN</button>
+<div class="modal" id="messageModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <h2 id="modalTitle">A letter for you</h2>
+    <p id="modalText"></p>
+    <button onclick="closeModal()">Close with love ♡</button>
+  </div>
 </div>
 
 <script>
-(function(){
- "use strict";
-
- const $=id=>document.getElementById(id);
- const song=$("song");
- const intro=$("intro");
- const musicStatus=$("musicStatus");
-
- // Entrance: this is called directly from the tap on Android.
- window.enterWorld=function(){
+function enterWorld() {
+  const intro = document.getElementById("intro");
   intro.classList.add("hidden");
-  document.body.classList.add("entered");
-  musicStatus.textContent="STARTING MUSIC…";
 
-  try{
-   const playPromise=song.play();
-   if(playPromise && typeof playPromise.then==="function"){
-    playPromise.then(function(){
-     musicStatus.textContent="♫ PLAYING";
-    }).catch(function(){
-     musicStatus.textContent="MUSIC PAUSED";
+  const song = document.getElementById("song");
+  song.play().then(() => {
+    document.getElementById("musicButton").textContent = "♫ Music On";
+  }).catch(() => {
+    document.getElementById("musicButton").textContent = "♫ Tap for Music";
+  });
+}
+
+function toggleMusic() {
+  const song = document.getElementById("song");
+  const button = document.getElementById("musicButton");
+
+  if (song.paused) {
+    song.play().then(() => {
+      button.textContent = "♫ Music On";
+    }).catch(() => {
+      button.textContent = "♫ Tap Again";
     });
-   }
-  }catch(error){
-   musicStatus.textContent="MUSIC PAUSED";
+  } else {
+    song.pause();
+    button.textContent = "♫ Music Off";
   }
- };
+}
 
- // Manual music control.
- $("musicButton").addEventListener("click",function(){
-  if(song.paused){
-   song.play().then(function(){
-    musicStatus.textContent="♫ PLAYING";
-   }).catch(function(){
-    musicStatus.textContent="TAP AGAIN TO PLAY";
-   });
-  }else{
-   song.pause();
-   musicStatus.textContent="MUSIC PAUSED";
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openGift(n) {
+  document.getElementById("gift"+n).classList.toggle("open");
+}
+
+const messages = {
+  sad:["When You're Sad","My love, you don't have to pretend to be happy all the time. Your feelings matter. Take your time, breathe and remember that difficult days don't last forever. ♡"],
+  miss:["When You Miss Me","Look at the sky for a moment. Somewhere beneath that same sky, someone is thinking of you and wishing he could give you a hug."],
+  tired:["When You're Tired","Rest, sweetheart. You don't need to finish everything today. Your health and happiness matter more than a perfect day."],
+  sleep:["When You Can't Sleep","Close your eyes, relax your shoulders and take a slow breath. Let today go. Tomorrow is another chance for beautiful things."],
+  doubt:["When You Doubt Yourself","Please don't be too hard on yourself. You have so much potential. I hope you see the wonderful person I see."],
+  smile:["When You Need a Smile","Imagine me sending you the biggest, silliest smile and a warm hug. Now smile a little for me. ❤️"]
+};
+
+function showMessage(key) {
+  document.getElementById("modalTitle").textContent = messages[key][0];
+  document.getElementById("modalText").textContent = messages[key][1];
+  document.getElementById("messageModal").classList.add("show");
+}
+
+function closeModal(event) {
+  if (!event || event.target.id === "messageModal") {
+    document.getElementById("messageModal").classList.remove("show");
   }
- });
+}
 
- song.addEventListener("play",()=>musicStatus.textContent="♫ PLAYING");
- song.addEventListener("pause",()=>musicStatus.textContent="MUSIC PAUSED");
- song.addEventListener("ended",function(){
-  $("ending").classList.add("open");
- });
-
- // Popup helpers.
- function showModal(title,message){
-  $("modalTitle").textContent=title;
-  $("modalText").textContent=message;
-  $("modal").classList.add("open");
- }
- $("closeModal").addEventListener("click",()=>$("modal").classList.remove("open"));
- $("modal").addEventListener("click",function(e){
-  if(e.target===this)this.classList.remove("open");
- });
-
- // 20 reasons.
- const reasons=[
-  ["Your kindness","The way a kind heart can change a day."],
-  ["Your smile","A little light that deserves to shine."],
-  ["Your dreams","The beautiful things you want to become."],
-  ["Your courage","Even when you don't notice how brave you are."],
-  ["Your honesty","Being genuinely and wonderfully yourself."],
-  ["Your laughter","The happiest sound in a little moment."],
-  ["Your curiosity","The way you keep discovering the world."],
-  ["Your individuality","There is nobody else quite like you."],
-  ["Your patience","The quiet strength you carry."],
-  ["Your creativity","The beautiful ideas inside your mind."],
-  ["Your little habits","The small details that make you you."],
-  ["Your determination","The way you keep moving forward."],
-  ["Your heart","A heart that deserves gentleness too."],
-  ["Your hopes","Every dream deserves a chance."],
-  ["Your warmth","The comfort of being around you."],
-  ["Your voice","A sound that can make an ordinary moment special."],
-  ["Your growth","Every version of you deserves appreciation."],
-  ["Your uniqueness","You were never meant to be a copy."],
-  ["Your presence","Sometimes simply being there is enough."],
-  ["Simply you","No explanation required. You are enough."]
- ];
- const reasonsGrid=$("reasonsGrid");
- reasons.forEach((item,i)=>{
-  const b=document.createElement("button");
-  b.className="tile";
-  b.innerHTML='<span class="tile-icon">♡</span><span class="tile-title"></span><small>REASON '+String(i+1).padStart(2,"0")+'</small>';
-  b.querySelector(".tile-title").textContent=item[0];
-  b.addEventListener("click",()=>showModal(item[0],item[1]));
-  reasonsGrid.appendChild(b);
- });
-
- // 12 gifts.
- const gifts=[
-  ["🎁","A warm hug","If I could send a hug through this screen, it would be the kind that makes everything feel a little less heavy."],
-  ["🎀","A little smile","I hope something makes you laugh today. You deserve a thousand happy little moments."],
-  ["🌷","A bouquet","Imagine the prettiest flowers, picked just for you, with no special occasion needed."],
-  ["💌","A love note","You are not difficult to appreciate. You are a whole beautiful person, worth knowing and celebrating."],
-  ["🌟","A wish","May your dreams grow bigger than your fears."],
-  ["🧸","A comfort gift","On difficult days, remember that you can slow down and take care of yourself."],
-  ["🍰","A sweet treat","A reminder to enjoy the little pleasures without feeling guilty."],
-  ["🌙","A peaceful night","May your worries become quieter and your sleep more peaceful."],
-  ["🎶","A song","Some feelings are easier to share through music than words."],
-  ["📖","A new chapter","You can begin again. Your story is still being written."],
-  ["💎","A reminder","Your value does not depend on anybody's approval."],
-  ["❤️","The final gift","The best gift is seeing you become happy, confident and completely yourself."]
- ];
- const giftGrid=$("giftGrid");
- gifts.forEach((g,i)=>{
-  const b=document.createElement("button");
-  b.className="tile";
-  b.innerHTML='<span class="tile-icon"></span><span class="tile-title"></span><small>GIFT '+String(i+1).padStart(2,"0")+'</small><span class="tile-note">Tap to unwrap ♡</span>';
-  b.querySelector(".tile-icon").textContent=g[0];
-  b.querySelector(".tile-title").textContent=g[1];
-  b.addEventListener("click",()=>{
-   showModal(g[1],g[2]);
-   b.querySelector(".tile-note").textContent="Unwrapped with love ♡";
-  });
-  giftGrid.appendChild(b);
- });
-
- // Open-when letters.
- const letters=[
-  ["😢","When you're sad","You don't need to pretend everything is okay. Take your time. Let yourself feel what you feel. One difficult day does not define your whole life."],
-  ["🌧️","When you feel lonely","A quiet moment can feel very long. Be gentle with yourself, reach out to someone you trust and remember that you deserve connection and care."],
-  ["✨","When you're happy","Please celebrate it! Don't make your happiness smaller. Enjoy your beautiful moment and let yourself smile without holding back."],
-  ["😴","When you're tired","Rest. You do not have to be productive every minute. Your body and mind deserve a pause."],
-  ["🤍","When you doubt yourself","You have made it through difficult moments before. Give yourself credit. You are still growing and that is enough."],
-  ["🌸","When you need encouragement","Take one small step. You don't need to see the whole staircase. Believe in your ability to learn and begin again."]
- ];
- const lettersGrid=$("lettersGrid");
- letters.forEach((l,i)=>{
-  const b=document.createElement("button");
-  b.className="tile";
-  b.innerHTML='<span class="tile-icon"></span><span class="tile-title"></span><small>LETTER '+(i+1)+'</small>';
-  b.querySelector(".tile-icon").textContent=l[0];
-  b.querySelector(".tile-title").textContent=l[1];
-  b.addEventListener("click",()=>showModal(l[1],l[2]));
-  lettersGrid.appendChild(b);
- });
-
- // Daily reminders.
- const reminders=[
-  ["🌷","You matter","You deserve the care and kindness you so freely give to others."],
-  ["💧","Drink some water","Take a sip and give yourself a small pause."],
-  ["🍎","Eat something nourishing","Your body deserves attention and care."],
-  ["🌞","Step into the light","A little fresh air can make a moment feel different."],
-  ["📚","Keep learning","You do not have to know everything today."],
-  ["💗","Be kind to yourself","Speak to yourself with the kindness you would offer a friend."],
-  ["🌙","Rest without guilt","You do not have to earn your right to rest."],
-  ["🌟","Keep dreaming","Your future is allowed to be bigger than your fears."],
-  ["🧸","Take a break","It's okay to pause and breathe."],
-  ["🌸","Celebrate yourself","Even a small achievement deserves a little celebration."]
- ];
- let reminderIndex=0;
- function updateReminder(){
-  const r=reminders[reminderIndex];
-  $("reminderIcon").textContent=r[0];
-  $("reminderTitle").textContent=r[1];
-  $("reminderText").textContent=r[2];
- }
- $("nextReminder").addEventListener("click",()=>{
-  reminderIndex=(reminderIndex+1)%reminders.length;
-  updateReminder();
- });
- $("prevReminder").addEventListener("click",()=>{
-  reminderIndex=(reminderIndex-1+reminders.length)%reminders.length;
-  updateReminder();
- });
-
- // Water button.
- $("waterButton").addEventListener("click",function(){
-  $("waterMessage").textContent="Lovely. One small act of care for yourself. ♡";
-  this.textContent="WELL DONE, BEAUTIFUL ♡";
- });
-
- // Memory jar.
- const memories=[
-  "Some of the best memories begin with an ordinary hello.",
-  "A little laughter can turn an ordinary day into a favourite memory.",
-  "The smallest acts of kindness can stay in someone's heart for years.",
-  "Every new chapter begins with a moment you haven't experienced yet.",
-  "One day, today's ordinary moments may become the stories you love telling.",
-  "The best memories are not always planned."
- ];
- let memoryIndex=0;
- $("memoryButton").addEventListener("click",function(){
-  const box=$("memoryResult");
-  box.style.display="block";
-  box.textContent=memories[memoryIndex%memories.length];
-  memoryIndex++;
- });
-
- // Rose button.
- const roseMessages=[
-  "One rose for your kindness. 🌹",
-  "One flower for your dreams. 🌷",
-  "One bloom for your beautiful heart. 🌸",
-  "And one more because you deserve flowers on ordinary days too. 💐"
- ];
- let roseIndex=0;
- $("roseButton").addEventListener("click",()=>{
-  $("roseMessage").textContent=roseMessages[roseIndex%roseMessages.length];
-  roseIndex++;
- });
-
- // Quiz.
- const questions=[
-  ["What is the best part of a beautiful day?",["A peaceful moment","A genuine laugh","A new adventure"],"All three. You deserve all three."],
-  ["What should you never forget?",["Your worth","Your dreams","Your happiness"],"Exactly. Keep all three close to your heart."],
-  ["What is a little act of self-love?",["Taking a break","Saying no when needed","Being proud of yourself"],"Every answer is right. Be kind to yourself."],
-  ["What would you choose for a perfect evening?",["Flowers and fairy lights","A quiet sky full of stars","A favourite song"],"A little magic in an ordinary evening. ♡"]
- ];
- let quizIndex=0;
- function renderQuiz(){
-  const q=questions[quizIndex];
-  $("quizQuestion").textContent=q[0];
-  $("quizResult").textContent="";
-  const area=$("quizOptions");
-  area.innerHTML="";
-  q[1].forEach(option=>{
-   const b=document.createElement("button");
-   b.textContent=option;
-   b.addEventListener("click",()=>{
-    $("quizResult").textContent=q[2];
-   });
-   area.appendChild(b);
-  });
- }
- $("nextQuiz").addEventListener("click",()=>{
-  quizIndex=(quizIndex+1)%questions.length;
-  renderQuiz();
- });
- renderQuiz();
-
- // Coupons.
- const coupons=[
-  ["A virtual hug","Redeem whenever you need a little comfort."],
-  ["A no-pressure day","Permission to slow down and rest."],
-  ["A favourite song","A little music break just for you."],
-  ["A flower delivery","Imagine your favourite flowers arriving."],
-  ["A celebration","Celebrate even your smallest achievements."],
-  ["A new adventure","Make a little plan for something exciting."]
- ];
- const couponGrid=$("couponGrid");
- coupons.forEach((c,i)=>{
-  const b=document.createElement("button");
-  b.className="tile coupon";
-  b.innerHTML='<span class="tile-icon">🎟️</span><span class="tile-title"></span><small>COUPON '+(i+1)+'</small><span class="tile-note">Tap to redeem</span>';
-  b.querySelector(".tile-title").textContent=c[0];
-  b.addEventListener("click",()=>showModal("Your little coupon ♡",c[1]));
-  couponGrid.appendChild(b);
- });
-
- // Wish.
- $("wishButton").addEventListener("click",function(){
-  const value=$("wishInput").value.trim();
-  if(!value){
-   $("wishResult").textContent="Write a little wish first, beautiful. ♡";
-   return;
+function unlockSecret() {
+  const code = document.getElementById("secretCode").value.trim().toUpperCase();
+  if (code === "FEBRUARY") {
+    document.getElementById("secretMessage").classList.add("show");
+  } else {
+    alert("Not quite, sweetheart. Try again. ♡");
   }
-  $("wishResult").textContent="Your wish is precious. Keep believing in it. ✨";
-  $("wishInput").value="";
- });
+}
 
- // Secret room.
- $("secretButton").addEventListener("click",function(){
-  $("secret-room").classList.toggle("open");
-  this.textContent=$("secret-room").classList.contains("open")
-   ?"CLOSE THE SECRET ROOM"
-   :"UNLOCK MY SECRET ROOM ♡";
- });
+function saveWish() {
+  const wish = document.getElementById("wish").value.trim();
+  const status = document.getElementById("wishStatus");
 
- // Secret code. The answer is FEBRUARY.
- $("checkCode").addEventListener("click",function(){
-  const value=$("secretCode").value.trim().toUpperCase();
-  if(value==="FEBRUARY" || value==="FEB"){
-   $("code-result").textContent="You found it! A little secret unlocked. ♡";
-   showModal("You found the secret!","The month of a special promise. Some dates become memories we carry in our hearts. ♡");
-  }else{
-   $("code-result").textContent="Not quite. Hint: the second month of the year. ✧";
+  if (!wish) {
+    status.textContent = "Write your wish first, sweetheart. ♡";
+    return;
   }
- });
- $("secretCode").addEventListener("keydown",function(e){
-  if(e.key==="Enter")$("checkCode").click();
- });
 
- // Back to top.
- $("backTop").addEventListener("click",()=>{
-  window.scrollTo({top:0,behavior:"smooth"});
- });
- $("reopenEnding").addEventListener("click",()=>{
-  $("ending").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
- });
+  try {
+    localStorage.setItem("affrodiaChristmasWish", wish);
+    status.textContent = "Your wish is saved on this device. Keep dreaming. ♡";
+  } catch(e) {
+    status.textContent = "Your wish is written here, but this browser could not save it.";
+  }
+}
 
- // Snowfall.
- function makeSnow(){
-  const flake=document.createElement("span");
-  flake.className="snow";
-  flake.textContent=Math.random()>.5?"❄":"✧";
-  flake.style.left=Math.random()*100+"vw";
-  flake.style.fontSize=(9+Math.random()*14)+"px";
-  flake.style.opacity=.25+Math.random()*.55;
-  flake.style.animationDuration=(7+Math.random()*8)+"s";
-  document.body.appendChild(flake);
-  setTimeout(()=>flake.remove(),16000);
- }
- setInterval(makeSnow,500);
+try {
+  const savedWish = localStorage.getItem("affrodiaChristmasWish");
+  if (savedWish) document.getElementById("wish").value = savedWish;
+} catch(e) {}
 
+/* Gentle snowfall: the only continuous background effect besides Santa */
+(function() {
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    flakes = Array.from({length:Math.min(100,Math.floor(width/7))}, () => ({
+      x:Math.random()*width,
+      y:Math.random()*height,
+      r:Math.random()*2.2+0.7,
+      speed:Math.random()*0.7+0.35,
+      drift:(Math.random()-0.5)*0.35
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    ctx.fillStyle="rgba(255,255,255,.8)";
+
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fill();
+
+      f.y += f.speed;
+      f.x += f.drift;
+
+      if (f.y > height+5) {
+        f.y = -5;
+        f.x = Math.random()*width;
+      }
+      if (f.x > width+5) f.x = -5;
+      if (f.x < -5) f.x = width+5;
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize",resize);
+  resize();
+  draw();
 })();
 </script>
 
